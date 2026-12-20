@@ -34,6 +34,8 @@ nav{margin:20px 0 0;display:flex;flex-direction:column;gap:5px;flex:none;padding
 .md{width:26px;height:auto;fill:none}
 /* main */
 .main{padding:16px 22px 28px;min-width:0}
+.main{display:flex;flex-direction:column;min-height:100vh;box-sizing:border-box}.main>#pg{flex:1 0 auto}
+.creator{margin-top:22px;padding-top:12px;border-top:1px solid var(--bd);text-align:center;font:600 13px 'Nunito Sans','Segoe UI',system-ui,sans-serif;color:var(--mut)}
 .top{display:flex;align-items:center;gap:14px;height:46px;margin-bottom:10px}
 .crumb{display:flex;align-items:center;gap:10px;font-size:16px}.crumb .ic{font-size:26px;color:var(--g)}.crumb b{font-weight:700}.crumb span{color:var(--mut)}
 .tr{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500}
@@ -165,11 +167,12 @@ td.rkc{font-weight:600}.md{width:24px;height:24px;fill:currentColor}.m1{color:#f
   <div class="tr">
    <svg class="ic"><use href="#i-cal"/></svg><span id="dt"></span><span class="sep"></span><svg class="ic"><use href="#i-clock"/></svg><span id="tm" style="min-width:68px"></span><span class="sep"></span>
    <div class="rel"><button class="bell" data-act="notif"><svg class="ic" style="font-size:28px"><use href="#i-bell"/></svg><span class="bd" id="bd">3</span></button><div class="dd" id="ddn" hidden></div></div>
-   <div class="rel"><button class="adm" data-act="adm"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span>Admin<svg class="ic"><use href="#i-chev"/></svg></button>
+   <div class="rel"><button class="adm" data-act="adm"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span>ROBI ROHMAN, S.Pd<svg class="ic"><use href="#i-chev"/></svg></button>
     <div class="dd" id="dda" hidden style="min-width:190px"><a data-go="set">Pengaturan</a><a data-go="impor">Impor Data Leger</a><a data-act="clear">Kosongkan Semua Data</a></div></div>
   </div>
  </div>
  <main id="pg"></main>
+ <footer class="creator">Created by ROBI ROHMAN, S.Pd</footer>
 </div></div>
 <input id="file" type="file" accept=".xlsx" multiple hidden>
 <div id="toast" hidden></div>
