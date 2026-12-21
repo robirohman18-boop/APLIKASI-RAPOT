@@ -124,6 +124,10 @@ td.rkc{font-weight:600}.md{width:24px;height:24px;fill:currentColor}.m1{color:#f
 #pa{display:none}
 @media(max-height:820px){.quote{display:none}}
 @media print{body>*:not(#pa):not(.keep){display:none!important}#pa{display:block!important}@page{size:A4 landscape;margin:0}html,body{margin:0;background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#lg{position:fixed;inset:0;z-index:9999;background:rgba(6,64,44,.74);display:flex;align-items:center;justify-content:center;padding:16px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#lg[hidden]{display:none}
+#lg .bx{background:#fff;border-radius:20px;padding:26px 28px 22px;width:min(430px,100%);border-top:6px solid var(--gold);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);font-family:'Nunito Sans','Segoe UI',system-ui,sans-serif;color:var(--ink)}
+#lg h3{margin:0 0 4px;font-size:22px;color:var(--g)}#lg p{margin:0 0 14px;color:var(--mut);font-size:14px}#lg .er{color:#b3261e;font-size:13px;min-height:18px;margin:6px 0 4px}#lg .ac{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.jh{margin:16px 0 8px;font-size:16px;color:var(--g)}
 </style></head><body>
 <svg class="keep" width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z"/></symbol>
@@ -156,6 +160,7 @@ td.rkc{font-weight:600}.md{width:24px;height:24px;fill:currentColor}.m1{color:#f
   <a class="mi" data-go="rekap"><img class="mim" data-a="sc" alt="">Rekap Seluruh Kelas</a>
   <a class="mi" data-go="cert"><svg class="ic" style="color:#e9c66a"><use href="#i-cert"/></svg>Cetak Sertifikat</a>
   <a class="mi" data-go="set"><img class="mim" data-a="sg" alt="">Pengaturan</a>
+  <a class="mi" data-go="jejak"><svg class="ic"><use href="#i-user"/></svg>Rekam Jejak</a>
  </nav>
  <div class="quote">Pendidikan<br>Berkualitas<br><em>untuk Masa Depan</em></div>
  <img class="sch" data-a="school" alt="">
@@ -168,7 +173,7 @@ td.rkc{font-weight:600}.md{width:24px;height:24px;fill:currentColor}.m1{color:#f
    <svg class="ic"><use href="#i-cal"/></svg><span id="dt"></span><span class="sep"></span><svg class="ic"><use href="#i-clock"/></svg><span id="tm" style="min-width:68px"></span><span class="sep"></span>
    <div class="rel"><button class="bell" data-act="notif"><svg class="ic" style="font-size:28px"><use href="#i-bell"/></svg><span class="bd" id="bd">3</span></button><div class="dd" id="ddn" hidden></div></div>
    <div class="rel"><button class="adm" data-act="adm"><span class="av"><svg class="ic"><use href="#i-user"/></svg></span>ROBI ROHMAN, S.Pd<svg class="ic"><use href="#i-chev"/></svg></button>
-    <div class="dd" id="dda" hidden style="min-width:190px"><a data-go="set">Pengaturan</a><a data-go="impor">Impor Data Leger</a><a data-act="clear">Kosongkan Semua Data</a></div></div>
+    <div class="dd" id="dda" hidden style="min-width:190px"><a data-go="set">Pengaturan</a><a data-go="impor">Impor Data Leger</a><a data-go="jejak">Rekam Jejak</a><a data-act="gantiuser">Ganti Pengguna</a><a data-act="clear">Kosongkan Semua Data</a></div></div>
   </div>
  </div>
  <main id="pg"></main>
@@ -177,6 +182,9 @@ td.rkc{font-weight:600}.md{width:24px;height:24px;fill:currentColor}.m1{color:#f
 <input id="file" type="file" accept=".xlsx" multiple hidden>
 <div id="toast" hidden></div>
 <div id="pa"></div>
+<div id="lg"><div class="bx"><h3>Masuk ke Aplikasi</h3><p>Masukkan nama Anda. Setiap aktivitas penggunaan aplikasi akan dicatat di menu <b>Rekam Jejak</b>.</p>
+<input id="lgn" class="in" type="text" maxlength="60" placeholder="Nama lengkap pengguna" autocomplete="name"><div class="er" id="lgm"></div>
+<div class="ac"><button class="btn" id="lgx" type="button" hidden>Batal</button><button class="bt" id="lgb" type="button" style="padding:9px 26px;font-size:16px">Masuk</button></div></div></div>
 
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -330,7 +338,7 @@ const topN=()=>S.N>=999?'Semua':S.N;
 const topList=c=>c.studs.filter(s=>s.rank&&s.rank<=S.N).sort((a,b)=>a.rank-b.rank||a.nama.localeCompare(b.nama));
 const toast=(m,e)=>{const t=$('#toast');t.textContent=m;t.className=e?'e':'';t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)};
 const note=m=>{S.notes.unshift(m);S.notes.length=Math.min(S.notes.length,8);S.unread++};
-const PG={dash:'Ringkasan',impor:'Impor Data Leger',hasil:'Hasil Peringkat',rekap:'Rekap Seluruh Kelas',set:'Pengaturan',cert:'Cetak Sertifikat'};
+const PG={dash:'Ringkasan',impor:'Impor Data Leger',hasil:'Hasil Peringkat',rekap:'Rekap Seluruh Kelas',set:'Pengaturan',cert:'Cetak Sertifikat',jejak:'Rekam Jejak'};
 const total=()=>S.classes.reduce((a,c)=>a+c.studs.length,0);
 function recompute(){S.classes.forEach(c=>rankClass(c,S.tb,S.m))}
 
@@ -338,9 +346,9 @@ async function loadFiles(files){
  let ok=0;S.log=[];
  for(const f of files){
   try{const c=await parseLeger(await f.arrayBuffer());
-   S.classes=S.classes.filter(x=>x.name!==c.name);S.classes.push(c);S.files.add(f.name);ok++;
+   S.classes=S.classes.filter(x=>x.name!==c.name);S.classes.push(c);S.files.add(f.name);ok++;trk('Impor data leger',`${f.name} → kelas ${c.name}: ${c.studs.length} siswa`);
    S.log.push(`<div class="ok">✓ ${esc(f.name)} → ${esc(c.name)}: ${c.studs.length} siswa, ${c.subs.length} mapel</div>`);
-  }catch(e){S.log.push(`<div class="err">✗ ${esc(f.name)}: ${esc(e.message)}</div>`)}
+  }catch(e){trk('Impor gagal',`${f.name}: ${e.message}`);S.log.push(`<div class="err">✗ ${esc(f.name)}: ${esc(e.message)}</div>`)}
  }
  S.classes.sort(nat);if(!S.classes.some(c=>c.name===S.cls))S.cls=S.classes[0]?.name;
  if(ok){note(`${ok} file leger berhasil diimpor.`);toast(`✓ ${ok} file leger berhasil diimpor`)}
@@ -408,7 +416,45 @@ function setp(){
  <p class="hlp"><b>Nilai Tertinggi</b>: urut jumlah nilai seluruh mapel. <b>Rata-rata Nilai</b>: urut rata-rata presisi penuh. <b>Nilai Akhir</b>: urut rata-rata dibulatkan 2 desimal (sesuai kolom Nilai Akhir). Mapel agama PAIDBP/PAKDBP dihitung satu mapel; kolom mapel kosong diabaikan. Peringkat diperbarui otomatis setiap pengaturan diubah.</p>
  <button class="bt" data-act="proses">${ic('play')}Proses Peringkat</button><button class="btn red" data-act="clear" style="grid-column:1/-1;justify-self:center">Kosongkan Semua Data</button>`,'')}</div>`;
 }
-const VIEWS={dash,impor,hasil,rekap,set:setp,cert:certPage};
+/* ===== Rekam Jejak Pengguna ===== */
+const LK='pk_rekam_jejak_v1',UK='pk_pengguna_terakhir',SID=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let USER='',JM=[];S.jf={u:'',q:''};
+const stg={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+function jLoad(){const r=stg.g(LK);if(r===null)return JM;try{const a=JSON.parse(r);return Array.isArray(a)?a:[]}catch(e){return[]}}
+function jSave(l){JM=l;stg.s(LK,JSON.stringify(l))}
+function trk(a,d=''){const l=jLoad().slice();l.push({t:Date.now(),u:USER||'(belum masuk)',a,d:String(d==null?'':d),s:SID});jSave(l.length>3000?l.slice(-3000):l)}
+function devInfo(){const u=navigator.userAgent;const b=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Browser';const o=/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'OS';return `${b} / ${o} / layar ${screen.width}x${screen.height}`}
+function lgOpen(first){$('#lgn').value=first?(stg.g(UK)||''):USER;$('#lgm').textContent='';$('#lgx').hidden=first;$('#lg').hidden=false;setTimeout(()=>{const i=$('#lgn');i.focus();i.select()},50)}
+function lgSubmit(){const n=$('#lgn').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#lgm').textContent='Nama minimal 2 karakter.';return}
+ const prev=USER;USER=n.slice(0,60);stg.s(UK,USER);$('#lg').hidden=true;
+ trk(prev?'Ganti pengguna':'Masuk aplikasi',prev?`dari ${prev}`:devInfo());toast('Selamat datang, '+USER);if(S.page==='jejak')render()}
+$('#lgb').onclick=lgSubmit;$('#lgn').onkeydown=e=>{if(e.key==='Enter')lgSubmit()};$('#lgx').onclick=()=>{$('#lg').hidden=true};
+addEventListener('pagehide',()=>{if(USER)trk('Menutup aplikasi','')});
+const fmtT=t=>{const d=new Date(t);return `${p2(d.getDate())} ${MN[d.getMonth()].slice(0,3)} ${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
+function jUsers(){const m=new Map();jLoad().forEach(x=>{const o=m.get(x.u)||{u:x.u,n:0,k:0,last:0};o.n++;if(x.a==='Masuk aplikasi')o.k++;o.last=Math.max(o.last,x.t);m.set(x.u,o)});return[...m.values()].sort((a,b)=>b.last-a.last)}
+function jRows(){const f=S.jf,q=f.q.toLowerCase();
+ const r=jLoad().filter(x=>(!f.u||x.u===f.u)&&(!q||`${x.a} ${x.d} ${x.u}`.toLowerCase().includes(q))).reverse(),sh=r.slice(0,300);
+ return `<div class="mut" style="margin:0 0 8px">Menampilkan ${sh.length} dari ${r.length} catatan${r.length>sh.length?' (terbaru). Unduh Excel untuk semua catatan.':'.'}</div>
+ <div style="overflow:auto;max-height:520px;border:1px solid var(--bd);border-radius:10px"><table><thead><tr><th>No</th><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th><th>Detail</th></tr></thead><tbody>${sh.length?sh.map((x,i)=>`<tr><td>${r.length-i}</td><td>${fmtT(x.t)}</td><td class="l"><b>${esc(x.u)}</b></td><td class="l">${esc(x.a)}</td><td class="l" style="white-space:normal;min-width:260px">${esc(x.d)||'-'}</td></tr>`).join(''):'<tr><td colspan="5" class="mut" style="padding:24px">Belum ada catatan.</td></tr>'}</tbody></table></div>`}
+function rekamPage(){const l=jLoad(),us=jUsers();
+ return `<div class="pn"><div class="ph">${ic('user')}Rekam Jejak Pengguna<span class="rt"><button class="bt gd" style="padding:6px 18px;font-size:14px" data-act="jxl">Unduh Excel</button></span></div>
+ <div class="pad"><p class="mut" style="margin:0">Pengguna saat ini: <b>${esc(USER)||'-'}</b> &nbsp;•&nbsp; ${l.length} aktivitas &nbsp;•&nbsp; ${us.length} pengguna. Catatan tersimpan di browser perangkat ini.</p>
+ <h3 class="jh">Ringkasan Pengguna</h3>
+ <div style="overflow:auto;max-height:240px;border:1px solid var(--bd);border-radius:10px"><table><thead><tr><th>Pengguna</th><th>Jumlah Masuk</th><th>Total Aktivitas</th><th>Terakhir Aktif</th></tr></thead><tbody>${us.length?us.map(x=>`<tr><td class="l"><b>${esc(x.u)}</b></td><td>${x.k}</td><td>${x.n}</td><td>${fmtT(x.last)}</td></tr>`).join(''):'<tr><td colspan="4" class="mut" style="padding:20px">Belum ada pengguna tercatat.</td></tr>'}</tbody></table></div>
+ <h3 class="jh">Riwayat Aktivitas</h3>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px"><select class="in" data-jf="u" style="width:auto;min-width:200px"><option value="">Semua pengguna</option>${us.map(x=>`<option value="${esc(x.u)}"${S.jf.u===x.u?' selected':''}>${esc(x.u)}</option>`).join('')}</select><input class="in" data-jf="q" placeholder="Cari aktivitas atau detail…" value="${esc(S.jf.q)}" style="flex:1;min-width:200px;width:auto"></div>
+ <div id="jtb">${jRows()}</div>
+ <div style="margin-top:14px;text-align:right"><button class="btn red" data-act="jclr">Hapus Rekam Jejak</button></div></div></div>`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.jf){S.jf[t.dataset.jf]=t.value;const b=$('#jtb');if(b)b.innerHTML=jRows()}});
+async function jExport(){const l=jLoad().slice().reverse();if(!l.length)return toast('Belum ada rekam jejak.',1);
+ try{const wb=new ExcelJS.Workbook();wb.creator='Aplikasi Peringkat Kelas';const ws=wb.addWorksheet('Rekam Jejak');
+  ws.columns=[{header:'No',key:'n',width:6},{header:'Waktu',key:'w',width:22},{header:'Pengguna',key:'u',width:26},{header:'Aktivitas',key:'a',width:28},{header:'Detail',key:'d',width:80}];
+  l.forEach((x,i)=>ws.addRow({n:i+1,w:fmtT(x.t),u:x.u,a:x.a,d:x.d}));
+  const h=ws.getRow(1);h.font={bold:true,color:{argb:'FFFFFFFF'}};h.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0B5A3E'}};ws.views=[{state:'frozen',ySplit:1}];
+  const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='Rekam_Jejak_Pengguna.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  trk('Unduh rekam jejak',`${l.length} catatan`);
+ }catch(x){toast('Gagal membuat Excel: '+x.message,1)}}
+const VIEWS={dash,impor,hasil,rekap,set:setp,cert:certPage,jejak:rekamPage};
 function render(){
  recompute();
  document.querySelectorAll('.mi').forEach(a=>a.classList.toggle('on',a.dataset.go===S.page));
@@ -419,27 +465,30 @@ function render(){
 }
 document.addEventListener('click',async e=>{
  const g=e.target.closest('[data-go]');
- if(g){S.page=g.dataset.go;$('#dda').hidden=$('#ddn').hidden=true;render();scrollTo(0,0);return}
+ if(g){const np=g.dataset.go;if(np!==S.page)trk('Buka halaman',PG[np]);S.page=np;$('#dda').hidden=$('#ddn').hidden=true;render();scrollTo(0,0);return}
  const a=e.target.closest('[data-act]');
  if(!a){$('#dda').hidden=$('#ddn').hidden=true;return}
  const k=a.dataset.act;
  if(k==='pick')$('#file').click();
  else if(k==='tab'){S.cls=a.dataset.k;render()}
- else if(k==='del'){S.classes.splice(+a.dataset.i,1);if(!S.classes.length)S.files.clear();S.log=[];render()}
- else if(k==='clear'){if(S.classes.length&&!confirm('Kosongkan semua data kelas?'))return;S.classes=[];S.files.clear();S.log=[];S.cls=null;$('#file').value='';$('#dda').hidden=true;render();toast('Data dikosongkan')}
- else if(k==='proses'){if(!S.classes.length)return toast('Impor data leger terlebih dahulu.',1);render();toast(`✓ Peringkat diproses: ${S.classes.length} kelas, ${total()} siswa`);if(S.page==='dash')$('#res').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(k==='del'){trk('Hapus data kelas',(S.classes[+a.dataset.i]||{}).name||'');S.classes.splice(+a.dataset.i,1);if(!S.classes.length)S.files.clear();S.log=[];render()}
+ else if(k==='clear'){if(S.classes.length&&!confirm('Kosongkan semua data kelas?'))return;trk('Kosongkan semua data','');S.classes=[];S.files.clear();S.log=[];S.cls=null;$('#file').value='';$('#dda').hidden=true;render();toast('Data dikosongkan')}
+ else if(k==='proses'){if(!S.classes.length)return toast('Impor data leger terlebih dahulu.',1);trk('Proses peringkat',`${S.classes.length} kelas, ${total()} siswa`);render();toast(`✓ Peringkat diproses: ${S.classes.length} kelas, ${total()} siswa`);if(S.page==='dash')$('#res').scrollIntoView({behavior:'smooth',block:'center'})}
  else if(k==='notif'){const d=$('#ddn');d.innerHTML=S.notes.map(n=>`<a>${esc(n)}</a>`).join('');d.hidden=!d.hidden;$('#dda').hidden=true;S.unread=0;$('#bd').hidden=true}
  else if(k==='adm'){$('#dda').hidden=!$('#dda').hidden;$('#ddn').hidden=true}
+ else if(k==='gantiuser'){$('#dda').hidden=true;lgOpen(false)}
+ else if(k==='jxl')jExport();
+ else if(k==='jclr'){if(!confirm('Hapus seluruh rekam jejak? Tindakan ini tidak dapat dibatalkan.'))return;jSave([]);trk('Hapus rekam jejak','Seluruh catatan sebelumnya dihapus');render();toast('Rekam jejak dihapus')}
  else if(k==='design'){S.cf.design=+a.dataset.k;render()}
  else if(k==='cfall'){S.cf.off.clear();render()}
  else if(k==='cfnone'){certList().forEach(x=>S.cf.off.add(x.k));render()}
  else if(k==='cfview'){S.cf.pv=a.dataset.k;certRefresh();$('#cpv').scrollIntoView({behavior:'smooth',block:'center'})}
- else if(k==='print'){certRefresh();if(!$('#pa').children.length)return toast('Pilih minimal satu siswa untuk dicetak.',1);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>print())}
+ else if(k==='print'){certRefresh();if(!$('#pa').children.length)return toast('Pilih minimal satu siswa untuk dicetak.',1);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{trk('Cetak sertifikat',`${$('#pa').children.length} lembar`);print()})}
  else if(k==='export'){
   if(!S.classes.length)return toast('Belum ada data untuk diunduh.',1);
   const b=a,t=b.textContent;b.disabled=true;b.textContent='Membuat file…';
   try{const buf=await buildWorkbook(S.classes,S.N,S.tb,S.m).xlsx.writeBuffer();
-   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));l.download='Peringkat_Kelas.xlsx';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000);
+   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));l.download='Peringkat_Kelas.xlsx';l.click();trk('Unduh Excel peringkat',`${S.classes.length} kelas`);setTimeout(()=>URL.revokeObjectURL(l.href),5000);
   }catch(x){toast('Gagal membuat Excel: '+x.message,1)}
   b.disabled=false;b.textContent=t;
  }
@@ -449,6 +498,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.sort!==undefined){S.sort=t.value;return render()}
  const k=t.dataset.set;if(!k)return;
  if(k==='n')S.N=+t.value;else if(k==='m')S.m=+t.value;else if(k==='tb')S.tb=t.checked;
+ trk('Ubah pengaturan',`Jumlah peringkat ${topN()}, metode ${['','Nilai Tertinggi','Rata-rata Nilai','Nilai Akhir'][S.m]}, pisahkan nilai sama: ${S.tb?'ya':'tidak'}`);
  render();
 });
 $('#file').onchange=e=>{loadFiles([...e.target.files]);e.target.value=''};
@@ -552,5 +602,6 @@ addEventListener('resize',certFit);
 
 document.querySelectorAll('[data-a]').forEach(i=>i.src=AS[i.dataset.a]);
 render();
+lgOpen(true);
 </script>
 </body></html>
